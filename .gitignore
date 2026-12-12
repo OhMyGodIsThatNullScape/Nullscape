@@ -1,0 +1,9 @@
+# Local tooling / test artifacts
+.edge-*/
+test-artifacts/
+node_modules/
+*.log
+
+# OS clutter
+.DS_Store
+Thumbs.db

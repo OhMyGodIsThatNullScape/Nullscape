@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#091320">
+  <meta name="description" content="NULLSCAPE 3D 动作肉鸽原型 —— 悬浮平台移动测试。">
+  <title>NULLSCAPE — 移动测试原型</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <canvas id="scene" aria-label="NULLSCAPE 三维游戏场景"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="hud-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-mark__diamond"></span>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">FLOATING REALM / 01</p>
+          <h1>NULL<span>SCAPE</span></h1>
+        </div>
+      </div>
+
+      <div class="build-tag" aria-label="原型构建 001">
+        <span class="build-tag__pulse" aria-hidden="true"></span>
+        <span class="build-tag__label">PROTOTYPE</span>
+        <span class="build-tag__value">BUILD 001</span>
+      </div>
+    </header>
+
+    <div class="sector" aria-hidden="true">
+      <span class="sector__line"></span>
+      <span class="sector__text">虚空平台 <i></i> 无尽天穹</span>
+      <span class="sector__line"></span>
+    </div>
+
+    <div class="hud-bottom">
+      <section class="panel controls-panel" aria-label="操作说明">
+        <div class="panel-heading">
+          <p class="panel-kicker">CONTROL SCHEME</p>
+          <p class="panel-title">操作</p>
+        </div>
+        <dl class="control-list">
+          <div class="control-row">
+            <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+            <dd>移动</dd>
+          </div>
+          <div class="control-row">
+            <dt><kbd class="key-wide">SPACE</kbd></dt>
+            <dd>跳跃</dd>
+          </div>
+          <div class="control-row">
+            <dt><span class="mouse-key">RMB</span><span class="mouse-label">拖动</span></dt>
+            <dd>环绕视角</dd>
+          </div>
+          <div class="control-row">
+            <dt><span class="wheel-mark" aria-hidden="true"></span><span class="mouse-label">滚轮</span></dt>
+            <dd>镜头缩放</dd>
+          </div>
+        </dl>
+        <p class="panel-footnote"><kbd>R</kbd> 返回出生点 <span></span> <kbd>F3</kbd> 调试信息</p>
+      </section>
+
+      <div class="objective">
+        <span class="objective__index">01</span>
+        <div class="objective__copy">
+          <p class="eyebrow">LOCOMOTION CHECK</p>
+          <p>在白平台上测试移动、跳跃与镜头手感。</p>
+        </div>
+      </div>
+
+      <section class="panel telemetry-panel" aria-label="角色移动状态">
+        <div class="panel-heading panel-heading--row">
+          <div>
+            <p class="panel-kicker">LOCOMOTION</p>
+            <p class="panel-title">角色状态</p>
+          </div>
+          <span class="live-badge"><i></i>LIVE</span>
+        </div>
+        <div class="state-row">
+          <span id="state-name" class="state-name">待机</span>
+          <span id="state-code" class="state-code">IDLE</span>
+        </div>
+        <div class="speed-row">
+          <span>水平速度</span>
+          <span class="speed-value"><b id="speed-value">00.0</b><em> / 16.0</em></span>
+        </div>
+        <div class="speed-track" role="meter" aria-label="水平速度" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0">
+          <div id="speed-fill" class="speed-fill"></div>
+        </div>
+        <div class="ground-row">
+          <span class="ground-dot" id="ground-dot"></span>
+          <span id="ground-label">接触平台</span>
+        </div>
+      </section>
+    </div>
+
+    <div id="fall-fade" class="fall-fade" aria-hidden="true">
+      <p>正在返回出生点</p>
+    </div>
+
+    <div id="debug" class="debug-panel" hidden>
+      <p class="debug-title">RUNTIME DIAGNOSTICS <span>F3</span></p>
+      <dl>
+        <div><dt>POS</dt><dd id="debug-pos">0.00 / 0.00 / 0.00</dd></div>
+        <div><dt>VEL</dt><dd id="debug-vel">0.00 / 0.00 / 0.00</dd></div>
+        <div><dt>STATE</dt><dd id="debug-state">IDLE</dd></div>
+        <div><dt>GROUND</dt><dd id="debug-ground">TRUE</dd></div>
+        <div><dt>COLLIDER</dt><dd>Ø 2.00 · H 5.60</dd></div>
+        <div><dt>FPS</dt><dd id="debug-fps">60</dd></div>
+      </dl>
+      <p class="debug-tip">H 切换碰撞体显示</p>
+    </div>
+
+    <div id="loading" class="loading-screen">
+      <div class="loading-emblem" aria-hidden="true">
+        <span class="loading-emblem__ring"></span>
+        <span class="loading-emblem__diamond"></span>
+      </div>
+      <p class="loading-kicker">NULLSCAPE / PROTOTYPE</p>
+      <h2 class="loading-title">正在进入虚空</h2>
+      <div class="loading-track"><span id="loading-bar"></span></div>
+      <p id="loading-copy" class="loading-copy">构建悬浮平台</p>
+    </div>
+
+    <div id="fatal" class="fatal" hidden>
+      <p class="eyebrow">RENDERER OFFLINE</p>
+      <h2>无法启动 3D 场景</h2>
+      <p id="fatal-copy">当前浏览器可能不支持 WebGL。请更新浏览器或开启硬件加速后重试。</p>
+    </div>
+  </main>
+
+  <noscript>
+    <div class="noscript">NULLSCAPE 需要启用 JavaScript 才能运行。</div>
+  </noscript>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
